@@ -1,0 +1,25 @@
+import pandas as pd
+
+# Load the predictions file
+file_path = "gender_submission p.txt"  # update path if needed
+df = pd.read_csv(file_path)
+
+# Preview first few rows
+print("Head of the data:")
+print(df.head(), "\n")
+
+# Count survival predictions
+survival_counts = df['Survived'].value_counts()
+print("Prediction counts:")
+print(survival_counts)
+
+# Percentage breakdown
+print("\nPrediction percentages:")
+print(df['Survived'].value_counts(normalize=True) * 100)
+
+# --- OPTIONAL: If you have ground truth labels ---
+# Suppose you have a file 'test_labels.csv' with columns PassengerId, Survived
+# true_labels = pd.read_csv("test_labels.csv")
+# merged = df.merge(true_labels, on="PassengerId", suffixes=("_pred", "_true"))
+# accuracy = (merged['Survived_pred'] == merged['Survived_true']).mean()
+# print("\nPrediction Accuracy:", accuracy)
